@@ -14,9 +14,8 @@
   --card: #FFFFFF;
   --ink: #111418;
   --ink-soft: #545B66;
-  --water: #3DA5DA;
+  --water: #3DA5DA; /* the side view */
   --seat: #BFE4F4;
-  --step: #8CCFEB;
 
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --m: clamp(16px, 3.2vw, 48px);
@@ -25,7 +24,7 @@
   --r-s: 8px;
   --g: 14px;
   --sec: clamp(48px, 5.6vw, 80px);
-  --ref: 600; /* drawings: this many cm fill a card's picture box, so every card shares one scale */
+  --ref: 802; /* pictures: one this many px wide (the widest pool) fills a card's picture box, so every card shares one scale */
 
   --fs-h1: clamp(30px, 4.4vw, 50px);
   --fs-h2: clamp(24px, 2.5vw, 34px);
@@ -145,11 +144,13 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; line-height: 1.1; letter-spacing: 
 
 .cards { display: grid; gap: var(--g); }
 .card { display: flex; flex-direction: column; background: var(--card); border-radius: var(--r); overflow: hidden; }
-.pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 60 / 37; margin: 14px 16px 4px; }
-.pic .sh { display: block; width: calc(var(--l) / var(--ref) * 100%); max-width: 100%; height: auto; overflow: visible; }
+.pic { position: relative; display: block; aspect-ratio: 8 / 5; margin: 10px 8px 0; }
+.pic img {
+  position: absolute; inset: 0; margin: auto;
+  width: calc(var(--w) / var(--ref) * 100%); max-width: 100%; height: auto; max-height: 100%; object-fit: contain;
+}
 .sh .sh-w { fill: var(--water); }
 .sh .sh-l { fill: var(--seat); }
-.sh .sh-l2 { fill: var(--step); }
 .card-body { display: flex; flex-direction: column; flex: 1; padding: 6px 16px 16px; }
 .price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .price { font-size: var(--fs-price); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
@@ -262,8 +263,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; line-height: 1.1; letter-spacing: 
 .slip-sub { margin-top: 8px; }
 .slip-draw { display: grid; gap: 14px; margin-top: 16px; padding: 18px; border-radius: var(--r-s); background: var(--zebra); }
 .slip-views { display: flex; align-items: flex-end; gap: 22px; }
-.slip-views .sh { flex: none; height: auto; }
-.slip-views .sh:first-child { width: 150px; }
+.slip-views img, .slip-views .sh { flex: none; height: auto; }
+/* the picture's empty margin (34 cm a side) hangs outside, so the shell itself lines up with the side view */
+.slip-views img { --dw: 185px; width: var(--dw); margin: calc(var(--dw) * -0.045) calc(var(--dw) * -0.0949) calc(var(--dw) * -0.0949) calc(var(--dw) * -0.045); }
 .slip-views .sh-side { width: 150px; }
 .bill { margin: 14px 0 0; }
 .line { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 2px; }
@@ -303,7 +305,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; line-height: 1.1; letter-spacing: 
 
 /* phone: one card to a row, drawing beside the text */
 @media (max-width: 599px) {
-  :root { --ref: 450; }
+  :root { --ref: 608; }
   .nav { display: none; }
   .bar-in { justify-content: space-between; min-height: 60px; }
   .mark { font-size: 24px; }
@@ -344,7 +346,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; line-height: 1.1; letter-spacing: 
 
   .how-pic img { aspect-ratio: 3 / 2; }
   .bands .hint { display: none; }
-  .slip-views .sh:first-child, .slip-views .sh-side { width: 120px; }
+  .slip-views img { --dw: 148px; }
+  .slip-views .sh-side { width: 120px; }
 }
 
 /* small tablets and up: three cards to a row, a size bar above each shelf */

@@ -11,9 +11,6 @@
   --card: #FFFFFF;
   --chip: #EEF1EF;       /* rows inside a white card */
   --ink: #142019;
-  --water: #2FA5DA;
-  --water-2: #8BCDEE;
-  --water-3: #C6E8F7;
 
   --f: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
@@ -161,8 +158,8 @@ a { color: inherit; }
 .hs-a { grid-area: a; }
 .hs-b { grid-area: b; }
 .hs-c { grid-area: c; justify-self: end; }
-.hs .draw svg { width: calc(var(--l) * var(--hk)); height: auto; overflow: visible; }
-.banner .sh .sh-w { stroke: #EAF1EC; stroke-width: 7px; vector-effect: non-scaling-stroke; }
+/* --hk px per metre; a picture is 120 px per metre, and its empty margin (0.34 m a side) hangs outside its box */
+.hs .draw img { width: calc(var(--w) / 120 * var(--hk)); height: auto; max-width: none; margin: calc(var(--hk) * -0.34); }
 .tag {
   position: absolute; right: -12px; bottom: -26px; white-space: nowrap;
   display: grid; grid-template-columns: auto auto; column-gap: 8px; align-items: baseline;
@@ -173,10 +170,7 @@ a { color: inherit; }
 .tag-way { font-size: 0.875rem; font-weight: 800; color: var(--leaf-ink); }
 .hs-b .tag { right: auto; left: -12px; }
 
-/* the drawings everywhere */
-.sh .sh-w { fill: var(--water); }
-.sh .sh-l { fill: var(--water-2); }
-.sh .sh-l2 { fill: var(--water-3); }
+/* the shell pictures everywhere */
 .draw { display: block; line-height: 0; }
 
 /* ---------- Why it costs less ---------- */
@@ -228,9 +222,9 @@ a { color: inherit; }
 }
 .card-draw {
   display: flex; align-items: center; justify-content: center;
-  height: calc(var(--box) * 1cqi + 28px);
+  height: calc(var(--box) * 1cqi + 8px);
 }
-.card .draw svg { width: calc(var(--l) * var(--k) * 1cqi); height: auto; }
+.card-draw img { width: calc(var(--w) * var(--k) * 1cqi); height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 
 .card-prices { display: grid; gap: 10px; margin-top: 8px; }
 .cp { display: grid; justify-items: start; gap: 4px; }
@@ -345,8 +339,8 @@ a { color: inherit; }
 }
 .slip h3 { grid-area: h; font-size: var(--t-h3); font-weight: 900; }
 .slip-what { grid-area: what; font-size: var(--t-small); }
-.slip-draw { grid-area: draw; align-self: center; justify-self: center; padding: 18px 0 8px; }
-.slip-draw svg { width: calc(var(--l) * 64px); height: auto; }
+.slip-draw { grid-area: draw; align-self: center; justify-self: center; padding: 18px 0 8px; --pm: 64px; }
+.slip-draw img { width: calc(var(--w) / 120 * var(--pm)); height: auto; max-width: none; margin: calc(var(--pm) * -0.34); }
 .slip-table { grid-area: table; width: 100%; border-collapse: collapse; margin-top: 14px; }
 .slip-table th { text-align: left; font-weight: 700; font-size: var(--t-small); padding: 10px 0; }
 .slip-table td { text-align: right; font-size: var(--t-h3); padding: 10px 0 10px 12px; }
@@ -405,7 +399,7 @@ a { color: inherit; }
   .del-grid { grid-template-columns: minmax(0, 1fr); }
   .slip { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); grid-template-rows: auto auto 1fr; grid-template-areas: "h table" "what table" "draw table"; column-gap: 32px; align-items: start; }
   .slip-draw { padding: 14px 0 0; justify-self: start; }
-  .slip-draw svg { width: calc(var(--l) * 50px); }
+  .slip-draw { --pm: 50px; }
   .slip-table { margin-top: 0; }
 
   .qas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -438,7 +432,7 @@ a { color: inherit; }
   .banner-sub { font-size: var(--t-body); }
   .offer-way { font-size: var(--t-lead); }
   .banner-actions .btn { flex: 1 1 100%; }
-  .banner-shells { --hk: 40px; justify-self: center; margin-top: 6px; gap: 34px 16px; --shells-pb: 30px; }
+  .banner-shells { --hk: 40px; justify-self: center; margin-top: 6px; gap: 34px 22px; --shells-pb: 30px; }
 
   .why { padding: 20px; grid-template-columns: minmax(0, 1fr); }
   .reasons { display: grid; gap: 12px; }
@@ -446,7 +440,7 @@ a { color: inherit; }
   .range-bar p { line-height: 2; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card { padding: 10px 12px 12px; }
-  .card-draw { height: calc(var(--box) * 1cqi + 20px); }
+  .card-draw { height: calc(var(--box) * 1cqi + 6px); }
   .card-name { margin-top: 12px; }
   .card-size { margin-bottom: 12px; }
   .card-tile { padding: 18px 14px; }
@@ -456,7 +450,7 @@ a { color: inherit; }
     grid-template-areas: "draw name" "draw size" "prices prices" "btn btn"; align-items: center;
   }
   .card:last-child:nth-child(odd) .card-draw { grid-area: draw; height: auto; min-height: 96px; }
-  .card:last-child:nth-child(odd) .draw svg { width: calc(var(--l) * var(--k) * 0.62cqi); }
+  .card:last-child:nth-child(odd) .card-draw img { width: calc(var(--w) * var(--k) * 0.62cqi); }
   .card:last-child:nth-child(odd) .card-name { grid-area: name; align-self: end; margin-top: 0; }
   .card:last-child:nth-child(odd) .card-size { grid-area: size; align-self: start; margin-bottom: 0; }
   .card:last-child:nth-child(odd) .card-prices { grid-area: prices; margin: 12px 0 12px; }
@@ -477,7 +471,7 @@ a { color: inherit; }
   .del-top { grid-template-columns: minmax(0, 1fr); }
   .bands { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
   .slip { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: none; grid-template-areas: "h draw" "what draw" "table table"; column-gap: 16px; }
-  .slip-draw svg { width: calc(var(--l) * 34px); }
+  .slip-draw { --pm: 34px; }
   .slip-table { margin-top: 10px; }
 
   .qas { grid-template-columns: minmax(0, 1fr); }

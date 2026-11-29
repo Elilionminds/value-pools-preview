@@ -11,9 +11,6 @@
   --orange-pale: #FFD4B8; /* the notice strip, the DIY kit pill, "Price it" */
   --orange-pale-ink: #9A3A00;
   --green: #2E7A32;       /* included ticks and "Free" */
-  --water: #5BB6D9;
-  --seat: #A9DCEB;
-  --seat-2: #86CBE3;
 
   --r: 10px;
   --rb: 8px;
@@ -221,15 +218,13 @@ a { color: inherit; }
   display: flex; flex-direction: column;
 }
 .pool-draw { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: 4px; }
-.pool-draw svg {
-  position: absolute; top: 10px; left: 4px;
-  width: calc(100% - 8px); height: calc(100% - 18px);
-  display: block; transition: transform .2s ease;
+/* the picture's own empty margin is its padding, so its box runs a little into the card's */
+.pool-draw img {
+  position: absolute; top: 0; left: -10px;
+  width: calc(100% + 20px); height: 100%; max-width: none;
+  object-fit: contain; display: block; transition: transform .2s ease;
 }
-.pool:hover .pool-draw svg { transform: scale(1.03); }
-.sh .sh-w { fill: var(--water); }
-.sh .sh-l { fill: var(--seat); }
-.sh .sh-l2 { fill: var(--seat-2); }
+.pool:hover .pool-draw img { transform: scale(1.03); }
 .pp { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 10px; }
 .pp .fig { font-size: 30px; line-height: 1; }
 .pool-name { font-size: 20px; line-height: 1.2; margin-top: 16px; }
@@ -421,8 +416,8 @@ a { color: inherit; }
 .foot-base p { padding: 18px 0 22px; font-size: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn, .price-it, .pool-draw svg, .ctl-way label span { transition: none; }
-  .pool:hover .pool-draw svg { transform: none; }
+  .btn, .price-it, .pool-draw img, .ctl-way label span { transition: none; }
+  .pool:hover .pool-draw img { transform: none; }
 }
 
 /* ---------------------------------------------------------------- widths */
