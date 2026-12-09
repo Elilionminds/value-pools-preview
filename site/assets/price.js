@@ -1,7 +1,7 @@
 /* Value Pools: Price your pool, one page for every kind (9 Dec 2026).
    First "What would you like priced?": a fibreglass pool (set and plumbed or a DIY kit: way, pool, distance), or a
    concrete pool, a fibreglass lining or marbelite, which are priced from the pool's size. Then two quick questions,
-   details last. The details go to /lead.php, then the full price shows, whether or not the post got through.
+   details last. The details go to /value-pools-preview/site/lead.php, then the full price shows, whether or not the post got through.
    The data, the rates and the price lines that depend on build.py's tax switch come from the page (#vp-data).
    Sizes are kept in whole centimetres so that the sums are exact (lead.php does the same). Plain ASCII on purpose. */
 (function () {

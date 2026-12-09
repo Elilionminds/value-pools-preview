@@ -1,4 +1,4 @@
-/* Value Pools: the contact form. Posts to /lead.php (kind=contact) and says inline whether it got through.
+/* Value Pools: the contact form. Posts to /value-pools-preview/site/lead.php (kind=contact) and says inline whether it got through.
    The form stays hidden without JavaScript; the page then shows the email address instead. Plain ASCII on purpose. */
 (function () {
   "use strict";

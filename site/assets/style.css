@@ -364,7 +364,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 800; line-height: 1.1; letter-spacing: 
 }
 
 /* =================== valuepools.co.za: the pages beyond the home page ===================
-   Added after look B's style.css (build.py joins the two into /assets/style.css).
+   Added after look B's style.css (build.py joins the two into /value-pools-preview/site/assets/style.css).
    Same colours, type and radii as B: a yellow head panel, white cards on the grey ground. */
 
 /* the hidden attribute wins over the display rules below (the mobile/email fields, the contact form's states) */
